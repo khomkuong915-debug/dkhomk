@@ -5,136 +5,358 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08752b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308752b'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
+<meta name="description" content="DKHOMK Airtime and Mobile Money Business Management System">
 <link rel="manifest" href="./manifest.json">
 <title>DKHOMK Business System</title>
 
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#e8f5e9;color:#222}
-header{background:#08752b;color:white;padding:20px;text-align:center}
-header h1{margin:0}
-nav{display:flex;flex-wrap:wrap;gap:7px;padding:10px;background:#fff}
-button{background:#111;color:white;border:0;padding:12px;border-radius:7px;cursor:pointer}
-nav button{flex:1;min-width:75px}
-button:active{opacity:.7}
-main{padding:12px;max-width:850px;margin:auto}
-section{display:none;background:white;padding:15px;margin-bottom:14px;border-radius:10px}
-section.active{display:block}
-.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.card{background:#e8f5e9;padding:15px;border-radius:9px}
-.card h3{font-size:14px;margin:0 0 8px}
-.card p{font-size:20px;font-weight:bold;margin:0}
-input,select{width:100%;padding:12px;margin:7px 0 12px;border:1px solid #aaa;border-radius:6px;font-size:16px}
-label{font-weight:bold}
-.submit{width:100%;margin-top:5px}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
-.tablewrap{overflow-x:auto}
-.danger{background:#a40000}
-.small{font-size:13px;color:#555}
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #e8f5e9;
+    color: #222;
+    font-size: 16px;
+}
+
+header {
+    background: #08752b;
+    color: white;
+    padding: 22px 12px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+    letter-spacing: 1px;
+}
+
+header p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 12px;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+button {
+    background: #111;
+    color: white;
+    border: none;
+    padding: 14px 10px;
+    border-radius: 9px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    min-height: 46px;
+}
+
+button:active {
+    opacity: 0.7;
+}
+
+nav button {
+    width: 100%;
+}
+
+main {
+    width: 100%;
+    max-width: 850px;
+    margin: auto;
+    padding: 12px;
+}
+
+section {
+    display: none;
+    background: white;
+    padding: 18px;
+    margin-bottom: 15px;
+    border-radius: 13px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+section.active {
+    display: block;
+}
+
+h2 {
+    font-size: 22px;
+    margin-top: 5px;
+    color: #08752b;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.card {
+    background: #e8f5e9;
+    padding: 17px 12px;
+    border-radius: 11px;
+    border-left: 4px solid #08752b;
+    min-width: 0;
+}
+
+.card h3 {
+    font-size: 13px;
+    margin: 0 0 10px;
+}
+
+.card p {
+    font-size: 20px;
+    font-weight: bold;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 8px;
+}
+
+input, select {
+    display: block;
+    width: 100%;
+    padding: 14px;
+    margin: 8px 0 16px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+    font-size: 16px;
+    background: white;
+}
+
+.submit {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 8px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+th, td {
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background: #e8f5e9;
+}
+
+.tablewrap {
+    overflow-x: auto;
+}
+
+.small {
+    font-size: 13px;
+    color: #555;
+    line-height: 1.5;
+}
+
+.danger {
+    background: #a40000;
+}
+
+.secondary {
+    background: #08752b;
+    margin-top: 8px;
+}
+
+@media (max-width: 380px) {
+    nav {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 26px;
+    }
+
+    section {
+        padding: 14px;
+    }
+}
 </style>
 </head>
 
 <body>
+
 <header>
-<h1>DKHOMK</h1>
-<p>Airtime & Mobile Money Business System</p>
+    <h1>DKHOMK</h1>
+    <p>Airtime & Mobile Money Business System</p>
 </header>
 
 <nav>
-<button onclick="showPage('home')">Home</button>
-<button onclick="showPage('airtime')">Airtime</button>
-<button onclick="showPage('money')">Mobile Money</button>
-<button onclick="showPage('expenses')">Expenses</button>
-<button onclick="showPage('history')">History</button>
+    <button onclick="showPage('home')">Home</button>
+    <button onclick="showPage('airtime')">Airtime</button>
+    <button onclick="showPage('money')">Mobile Money</button>
+    <button onclick="showPage('expenses')">Expenses</button>
+    <button onclick="showPage('history')">History</button>
 </nav>
 
 <main>
 
 <section id="home" class="active">
-<h2>Business Dashboard</h2>
-<div class="cards">
-<div class="card"><h3>Airtime Sales</h3><p id="sales">0 SSP</p></div>
-<div class="card"><h3>Airtime Commission</h3><p id="commission">0 SSP</p></div>
-<div class="card"><h3>Mobile Money Fees</h3><p id="fees">0 SSP</p></div>
-<div class="card"><h3>Expenses</h3><p id="expenseTotal">0 SSP</p></div>
-<div class="card"><h3>Net Earnings</h3><p id="net">0 SSP</p></div>
-<div class="card"><h3>Transactions</h3><p id="count">0</p></div>
-</div>
-<p class="small">Figures include all saved records on this device.</p>
-<button onclick="updateDashboard()">Refresh Dashboard</button>
+    <h2>Business Dashboard</h2>
+
+    <div class="cards">
+        <div class="card">
+            <h3>Airtime Sales</h3>
+            <p id="sales">0 SSP</p>
+        </div>
+
+        <div class="card">
+            <h3>Airtime Commission</h3>
+            <p id="commission">0 SSP</p>
+        </div>
+
+        <div class="card">
+            <h3>Mobile Money Fees</h3>
+            <p id="fees">0 SSP</p>
+        </div>
+
+        <div class="card">
+            <h3>Expenses</h3>
+            <p id="expenseTotal">0 SSP</p>
+        </div>
+
+        <div class="card">
+            <h3>Net Earnings</h3>
+            <p id="net">0 SSP</p>
+        </div>
+
+        <div class="card">
+            <h3>Transactions</h3>
+            <p id="count">0</p>
+        </div>
+    </div>
+
+    <p class="small">Your business summary and earnings.</p>
+    <button class="secondary" onclick="updateDashboard()">Refresh Dashboard</button>
 </section>
 
 <section id="airtime">
-<h2>Airtime Sale</h2>
-<form id="airtimeForm">
-<label>Network</label>
-<select id="network" required>
-<option value="MTN">MTN</option>
-<option value="Zain">Zain</option>
-<option value="Digitel">Digitel</option>
-</select>
-<label>Customer Name</label>
-<input id="customer" placeholder="Customer name">
-<label>Phone Number</label>
-<input id="phone" type="tel" placeholder="Phone number">
-<label>Airtime Amount (SSP)</label>
-<input id="amount" type="number" min="1" required>
-<label>Commission Earned (SSP)</label>
-<input id="commissionInput" type="number" min="0" required>
-<button class="submit" type="submit">Save Airtime Sale</button>
-</form>
+    <h2>Airtime Sale</h2>
+
+    <form id="airtimeForm">
+        <label>Network</label>
+        <select id="network" required>
+            <option value="MTN">MTN</option>
+            <option value="Zain">Zain</option>
+            <option value="Digitel">Digitel</option>
+        </select>
+
+        <label>Customer Name</label>
+        <input id="customer" placeholder="Customer name">
+
+        <label>Phone Number</label>
+        <input id="phone" type="tel" placeholder="Phone number">
+
+        <label>Airtime Amount (SSP)</label>
+        <input id="amount" type="number" min="1" required>
+
+        <label>Commission Earned (SSP)</label>
+        <input id="commissionInput" type="number" min="0" required>
+
+        <button class="submit" type="submit">Save Airtime Sale</button>
+    </form>
 </section>
 
 <section id="money">
-<h2>Mobile Money</h2>
-<form id="moneyForm">
-<label>Transaction Type</label>
-<select id="moneyType">
-<option>Deposit</option>
-<option>Withdrawal</option>
-<option>Transfer</option>
-</select>
-<label>Customer Name</label>
-<input id="moneyCustomer" placeholder="Customer name">
-<label>Phone Number</label>
-<input id="moneyPhone" type="tel" placeholder="Phone number">
-<label>Amount (SSP)</label>
-<input id="moneyAmount" type="number" min="1" required>
-<label>Service Fee Earned (SSP)</label>
-<input id="fee" type="number" min="0" required>
-<button class="submit" type="submit">Save Money Transaction</button>
-</form>
-<p class="small">This system records transactions only. It does not send actual mobile money.</p>
+    <h2>Mobile Money</h2>
+
+    <form id="moneyForm">
+        <label>Transaction Type</label>
+        <select id="moneyType">
+            <option>Deposit</option>
+            <option>Withdrawal</option>
+            <option>Transfer</option>
+        </select>
+
+        <label>Customer Name</label>
+        <input id="moneyCustomer" placeholder="Customer name">
+
+        <label>Phone Number</label>
+        <input id="moneyPhone" type="tel" placeholder="Phone number">
+
+        <label>Amount (SSP)</label>
+        <input id="moneyAmount" type="number" min="1" required>
+
+        <label>Service Fee Earned (SSP)</label>
+        <input id="fee" type="number" min="0" required>
+
+        <button class="submit" type="submit">Save Money Transaction</button>
+    </form>
+
+    <p class="small">This system records transactions only. It does not execute actual mobile money transfers.</p>
 </section>
 
 <section id="expenses">
-<h2>Business Expenses</h2>
-<form id="expenseForm">
-<label>Expense Description</label>
-<input id="description" placeholder="e.g. Transport, electricity" required>
-<label>Amount (SSP)</label>
-<input id="expenseAmount" type="number" min="1" required>
-<button class="submit" type="submit">Save Expense</button>
-</form>
+    <h2>Business Expenses</h2>
+
+    <form id="expenseForm">
+        <label>Expense Description</label>
+        <input id="description" placeholder="e.g. Transport, electricity" required>
+
+        <label>Amount (SSP)</label>
+        <input id="expenseAmount" type="number" min="1" required>
+
+        <button class="submit" type="submit">Save Expense</button>
+    </form>
 </section>
 
 <section id="history">
-<h2>Transaction History</h2>
-<div class="tablewrap">
-<table>
-<thead>
-<tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th><th>Income</th></tr>
-</thead>
-<tbody id="records"></tbody>
-</table>
-</div>
-<br>
-<button onclick="backupData()">Backup Records</button>
-<button onclick="document.getElementById('restoreFile').click()">Restore Backup</button>
-<input id="restoreFile" type="file" accept=".json,application/json" style="display:none">
-<p class="small">Keep a backup of your records regularly.</p>
+    <h2>Transaction History</h2>
+
+    <div class="tablewrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Details</th>
+                    <th>Amount</th>
+                    <th>Income</th>
+                </tr>
+            </thead>
+            <tbody id="records"></tbody>
+        </table>
+    </div>
+
+    <br>
+
+    <button onclick="backupData()">Backup Records</button>
+
+    <button class="secondary" onclick="document.getElementById('restoreFile').click()">
+        Restore Backup
+    </button>
+
+    <input id="restoreFile" type="file" accept=".json,application/json" style="display:none">
+
+    <p class="small">Keep regular backups of your business records.</p>
 </section>
 
 </main>
@@ -142,174 +364,209 @@ th,td{padding:8px;border-bottom:1px solid #ddd;text-align:left}
 <script>
 const KEY = "dkhomkRecords";
 
-function getRecords(){
+function getRecords() {
     try {
-        const parsed = JSON.parse(localStorage.getItem(KEY)) || [];
-        return Array.isArray(parsed) ? parsed : [];
-    } catch(e) {
+        return JSON.parse(localStorage.getItem(KEY)) || [];
+    } catch (e) {
         return [];
     }
 }
 
-function saveRecords(data){
-    try {
-        localStorage.setItem(KEY, JSON.stringify(data));
-        return true;
-    } catch(e) {
-        alert("Could not save records. Check device storage and try again.");
-        return false;
-    }
+function saveRecords(data) {
+    localStorage.setItem(KEY, JSON.stringify(data));
 }
 
-function addRecord(record){
+function addRecord(record) {
     const data = getRecords();
     data.push(record);
-    if(!saveRecords(data)) return;
+    saveRecords(data);
     updateDashboard();
-    showHistory();
     alert("Record saved successfully!");
 }
 
-function showPage(page){
-    document.querySelectorAll("main section").forEach(s=>{
-        s.classList.remove("active");
+function showPage(page) {
+    document.querySelectorAll("main section").forEach(section => {
+        section.classList.remove("active");
     });
+
     document.getElementById(page).classList.add("active");
-    if(page==="history") showHistory();
+
+    if (page === "history") {
+        showHistory();
+    }
+
     updateDashboard();
+    window.scrollTo(0, 0);
 }
 
-document.getElementById("airtimeForm").addEventListener("submit",function(e){
+document.getElementById("airtimeForm").addEventListener("submit", function(e) {
     e.preventDefault();
+
     const amount = Number(document.getElementById("amount").value);
     const commission = Number(document.getElementById("commissionInput").value);
-    if(amount<=0 || commission<0) return alert("Enter valid amounts.");
+
+    if (amount <= 0 || commission < 0) {
+        alert("Enter valid amounts.");
+        return;
+    }
 
     addRecord({
-        type:"Airtime",
-        network:document.getElementById("network").value,
-        customer:document.getElementById("customer").value,
-        phone:document.getElementById("phone").value,
-        amount:amount,
-        income:commission,
-        date:new Date().toLocaleString()
+        type: "Airtime",
+        network: document.getElementById("network").value,
+        customer: document.getElementById("customer").value,
+        phone: document.getElementById("phone").value,
+        amount: amount,
+        income: commission,
+        date: new Date().toLocaleString()
     });
+
     this.reset();
 });
 
-document.getElementById("moneyForm").addEventListener("submit",function(e){
+document.getElementById("moneyForm").addEventListener("submit", function(e) {
     e.preventDefault();
+
     const amount = Number(document.getElementById("moneyAmount").value);
     const fee = Number(document.getElementById("fee").value);
-    if(amount<=0 || fee<0) return alert("Enter valid amounts.");
+
+    if (amount <= 0 || fee < 0) {
+        alert("Enter valid amounts.");
+        return;
+    }
 
     addRecord({
-        type:document.getElementById("moneyType").value,
-        customer:document.getElementById("moneyCustomer").value,
-        phone:document.getElementById("moneyPhone").value,
-        amount:amount,
-        income:fee,
-        date:new Date().toLocaleString()
+        type: document.getElementById("moneyType").value,
+        customer: document.getElementById("moneyCustomer").value,
+        phone: document.getElementById("moneyPhone").value,
+        amount: amount,
+        income: fee,
+        date: new Date().toLocaleString()
     });
+
     this.reset();
 });
 
-document.getElementById("expenseForm").addEventListener("submit",function(e){
+document.getElementById("expenseForm").addEventListener("submit", function(e) {
     e.preventDefault();
+
     const amount = Number(document.getElementById("expenseAmount").value);
-    if(amount<=0) return alert("Enter a valid amount.");
+
+    if (amount <= 0) {
+        alert("Enter a valid amount.");
+        return;
+    }
 
     addRecord({
-        type:"Expense",
-        customer:document.getElementById("description").value,
-        amount:amount,
-        income:0,
-        date:new Date().toLocaleString()
+        type: "Expense",
+        customer: document.getElementById("description").value,
+        amount: amount,
+        income: 0,
+        date: new Date().toLocaleString()
     });
+
     this.reset();
 });
 
-function updateDashboard(){
+function updateDashboard() {
     const data = getRecords();
-    let sales=0, commission=0, fees=0, expenses=0;
 
-    data.forEach(r=>{
-        if(r.type==="Airtime"){
-            sales+=Number(r.amount);
-            commission+=Number(r.income);
-        }else if(["Deposit","Withdrawal","Transfer"].includes(r.type)){
-            fees+=Number(r.income);
-        }else if(r.type==="Expense"){
-            expenses+=Number(r.amount);
+    let sales = 0;
+    let commission = 0;
+    let fees = 0;
+    let expenses = 0;
+
+    data.forEach(record => {
+        if (record.type === "Airtime") {
+            sales += Number(record.amount);
+            commission += Number(record.income);
+        } else if (["Deposit", "Withdrawal", "Transfer"].includes(record.type)) {
+            fees += Number(record.income);
+        } else if (record.type === "Expense") {
+            expenses += Number(record.amount);
         }
     });
 
-    document.getElementById("sales").textContent=sales.toLocaleString()+" SSP";
-    document.getElementById("commission").textContent=commission.toLocaleString()+" SSP";
-    document.getElementById("fees").textContent=fees.toLocaleString()+" SSP";
-    document.getElementById("expenseTotal").textContent=expenses.toLocaleString()+" SSP";
-    document.getElementById("net").textContent=(commission+fees-expenses).toLocaleString()+" SSP";
-    document.getElementById("count").textContent=data.length;
+    document.getElementById("sales").textContent = sales.toLocaleString() + " SSP";
+    document.getElementById("commission").textContent = commission.toLocaleString() + " SSP";
+    document.getElementById("fees").textContent = fees.toLocaleString() + " SSP";
+    document.getElementById("expenseTotal").textContent = expenses.toLocaleString() + " SSP";
+    document.getElementById("net").textContent = (commission + fees - expenses).toLocaleString() + " SSP";
+    document.getElementById("count").textContent = data.length;
 }
 
-function showHistory(){
-    const data=getRecords();
-    const tbody=document.getElementById("records");
-    tbody.innerHTML="";
+function showHistory() {
+    const data = getRecords();
+    const tbody = document.getElementById("records");
 
-    data.slice().reverse().forEach(r=>{
-        const row=document.createElement("tr");
-        [r.date,r.type,(r.network || r.customer || "")+" "+(r.phone || ""),Number(r.amount).toLocaleString()+" SSP",Number(r.income).toLocaleString()+" SSP"].forEach(value=>{
-            const cell=document.createElement("td");
-            cell.textContent=value;
+    tbody.innerHTML = "";
+
+    data.slice().reverse().forEach(record => {
+        const row = document.createElement("tr");
+
+        const values = [
+            record.date,
+            record.type,
+            (record.network || record.customer || "") + " " + (record.phone || ""),
+            Number(record.amount).toLocaleString() + " SSP",
+            Number(record.income).toLocaleString() + " SSP"
+        ];
+
+        values.forEach(value => {
+            const cell = document.createElement("td");
+            cell.textContent = value;
             row.appendChild(cell);
         });
+
         tbody.appendChild(row);
     });
 }
 
-function backupData(){
-    const data=getRecords();
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob);
-    const a=document.createElement("a");
-    a.href=url;
-    a.download="DKHOMK-backup.json";
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+function backupData() {
+    const data = getRecords();
+
+    const blob = new Blob(
+        [JSON.stringify(data, null, 2)],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "DKHOMK-backup.json";
+    link.click();
+
+    URL.revokeObjectURL(url);
 }
 
-document.getElementById("restoreFile").addEventListener("change",function(e){
-    const file=e.target.files[0];
-    if(!file)return;
-    const reader=new FileReader();
-    reader.onload=function(){
-        try{
-            const data=JSON.parse(reader.result);
-            if(!Array.isArray(data)) throw new Error("Invalid backup");
-            const validTypes=["Airtime","Deposit","Withdrawal","Transfer","Expense"];
-            const valid=data.every(function(record){
-                return record &&
-                    validTypes.includes(record.type) &&
-                    Number.isFinite(Number(record.amount)) &&
-                    Number(record.amount) >= 0 &&
-                    Number.isFinite(Number(record.income));
-            });
-            if(!valid) throw new Error("Invalid record data");
-            if(confirm("Replace current records with this backup?")){
-                if(!saveRecords(data)) return;
+document.getElementById("restoreFile").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function() {
+        try {
+            const data = JSON.parse(reader.result);
+
+            if (!Array.isArray(data)) {
+                throw new Error("Invalid backup");
+            }
+
+            if (confirm("Replace current records with this backup?")) {
+                saveRecords(data);
                 updateDashboard();
                 showHistory();
                 alert("Backup restored successfully.");
             }
-        }catch(error){
+        } catch (error) {
             alert("This backup file is not valid.");
         }
     };
+
     reader.readAsText(file);
-    this.value="";
+    this.value = "";
 });
 
 updateDashboard();
@@ -323,5 +580,6 @@ if ("serviceWorker" in navigator) {
     });
 }
 </script>
+
 </body>
 </html>

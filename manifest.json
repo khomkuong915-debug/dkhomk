@@ -1,11 +1,20 @@
 {
-  "name": "DKHOMK Business Management System",
+  "id": "./",
+  "name": "DKHOMK v3 — Business Manager",
   "short_name": "DKHOMK",
-  "description": "Airtime and Mobile Money Business Management System",
-  "start_url": "./index.html",
+  "description": "Offline-ready airtime and mobile money business management.",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "theme_color": "#08752b",
-  "background_color": "#e8f5e9"
+  "background_color": "#f3f7f3",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
 }

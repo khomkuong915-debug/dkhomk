@@ -1,585 +1,313 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#08752b">
-<meta name="description" content="DKHOMK Airtime and Mobile Money Business Management System">
+<meta name="description" content="DKHOMK v3 — offline-ready airtime and mobile money business manager.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.json">
-<title>DKHOMK Business System</title>
-
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>DKHOMK v3</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #e8f5e9;
-    color: #222;
-    font-size: 16px;
-}
-
-header {
-    background: #08752b;
-    color: white;
-    padding: 22px 12px;
-    text-align: center;
-}
-
-header h1 {
-    margin: 0;
-    font-size: 30px;
-    letter-spacing: 1px;
-}
-
-header p {
-    margin-bottom: 0;
-    font-size: 14px;
-}
-
-nav {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    padding: 12px;
-    background: white;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-}
-
-button {
-    background: #111;
-    color: white;
-    border: none;
-    padding: 14px 10px;
-    border-radius: 9px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    min-height: 46px;
-}
-
-button:active {
-    opacity: 0.7;
-}
-
-nav button {
-    width: 100%;
-}
-
-main {
-    width: 100%;
-    max-width: 850px;
-    margin: auto;
-    padding: 12px;
-}
-
-section {
-    display: none;
-    background: white;
-    padding: 18px;
-    margin-bottom: 15px;
-    border-radius: 13px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
-}
-
-section.active {
-    display: block;
-}
-
-h2 {
-    font-size: 22px;
-    margin-top: 5px;
-    color: #08752b;
-}
-
-.cards {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-}
-
-.card {
-    background: #e8f5e9;
-    padding: 17px 12px;
-    border-radius: 11px;
-    border-left: 4px solid #08752b;
-    min-width: 0;
-}
-
-.card h3 {
-    font-size: 13px;
-    margin: 0 0 10px;
-}
-
-.card p {
-    font-size: 20px;
-    font-weight: bold;
-    margin: 0;
-    overflow-wrap: anywhere;
-}
-
-label {
-    display: block;
-    font-weight: bold;
-    font-size: 15px;
-    margin-top: 8px;
-}
-
-input, select {
-    display: block;
-    width: 100%;
-    padding: 14px;
-    margin: 8px 0 16px;
-    border: 1px solid #bbb;
-    border-radius: 8px;
-    font-size: 16px;
-    background: white;
-}
-
-.submit {
-    width: 100%;
-    min-height: 52px;
-    margin-top: 8px;
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13px;
-}
-
-th, td {
-    padding: 10px;
-    border-bottom: 1px solid #ddd;
-    text-align: left;
-}
-
-th {
-    background: #e8f5e9;
-}
-
-.tablewrap {
-    overflow-x: auto;
-}
-
-.small {
-    font-size: 13px;
-    color: #555;
-    line-height: 1.5;
-}
-
-.danger {
-    background: #a40000;
-}
-
-.secondary {
-    background: #08752b;
-    margin-top: 8px;
-}
-
-@media (max-width: 380px) {
-    nav {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .cards {
-        grid-template-columns: 1fr;
-    }
-
-    header h1 {
-        font-size: 26px;
-    }
-
-    section {
-        padding: 14px;
-    }
-}
+:root{color-scheme:light;--green:#08752b;--green-dark:#075d24;--green-pale:#e8f5e9;--ink:#17221a;--muted:#637067;--line:#e1e8e2;--surface:#fff;--page:#f3f7f3;--danger:#a40000;--safe-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+body{margin:0;padding:0 0 calc(82px + var(--safe-bottom));font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--page);color:var(--ink);font-size:16px;-webkit-tap-highlight-color:transparent}
+header{background:var(--green);color:#fff;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 20px;text-align:center}
+header h1{margin:0;font-size:clamp(25px,7vw,34px);letter-spacing:1.5px;line-height:1.15}
+header p{margin:6px 0 0;color:#e3f5e6;font-size:14px}
+.version{display:inline-block;margin-top:9px;border:1px solid #ffffff70;border-radius:999px;padding:3px 9px;font-size:11px;font-weight:700;letter-spacing:.04em}
+.status-row{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:12px;min-height:28px}
+.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:#fff}
+.status::before{content:"";width:8px;height:8px;background:#9ee4a9;border-radius:50%}
+.status.offline::before{background:#ffd166}
+.install{display:none;width:auto;min-height:36px;padding:7px 12px;background:#fff;color:var(--green-dark);font-size:12px}
+nav{position:fixed;z-index:20;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:7px 7px calc(7px + var(--safe-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 18px #14251a12}
+button{min-height:48px;border:0;border-radius:10px;padding:12px 10px;background:#18231b;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer;touch-action:manipulation}
+button:active{transform:scale(.98)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #74bc85;outline-offset:2px}
+nav button{min-height:54px;padding:6px 2px;background:transparent;color:#667168;font-size:11px;line-height:1.15}
+nav button[aria-current="page"]{background:var(--green-pale);color:var(--green-dark)}
+.nav-icon{display:block;margin-bottom:4px;font-size:17px;line-height:1}
+main{width:100%;max-width:900px;margin:0 auto;padding:14px}
+section{display:none;background:var(--surface);padding:18px;margin:0 0 14px;border:1px solid #edf1ed;border-radius:16px;box-shadow:0 3px 12px #17221a08}
+section.active{display:block}
+h2{margin:2px 0 16px;color:var(--green-dark);font-size:22px;line-height:1.25}
+.section-note{margin:-8px 0 16px;color:var(--muted);font-size:13px;line-height:1.5}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{min-width:0;padding:14px 12px;background:var(--green-pale);border-radius:12px;border-left:4px solid var(--green)}
+.card h3{margin:0 0 9px;color:#46534a;font-size:12px;line-height:1.3}
+.card p{margin:0;font-size:clamp(17px,5vw,22px);font-weight:750;line-height:1.2;overflow-wrap:anywhere}
+label{display:block;margin:12px 0 6px;font-size:14px;font-weight:700}
+input,select{display:block;width:100%;min-height:50px;margin:0 0 12px;padding:12px;border:1px solid #cbd5cc;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:16px}
+input::placeholder{color:#7a857d}
+.submit{width:100%;min-height:52px;margin-top:5px;background:var(--green)}
+.secondary{width:100%;margin-top:9px;background:#e7f3e9;color:var(--green-dark)}
+.danger{background:var(--danger)}
+.small{color:var(--muted);font-size:13px;line-height:1.5}
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;-webkit-overflow-scrolling:touch}
+table{width:100%;min-width:570px;border-collapse:collapse;font-size:13px}
+th,td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:var(--green-pale);color:#304337;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+.history-actions{display:grid;gap:8px;margin-top:14px}
+#restoreFile{display:none}
+.empty{padding:20px 8px;color:var(--muted);text-align:center;font-size:14px}
+.offline-note{padding:12px;border-radius:10px;background:#f0f6f1;color:#45564a;font-size:13px;line-height:1.5}
+@media(min-width:700px){body{padding-bottom:88px}header{padding-bottom:22px}nav{left:50%;right:auto;width:min(100%,900px);transform:translateX(-50%);padding-left:18px;padding-right:18px;border-radius:16px 16px 0 0}nav button{font-size:13px}.nav-icon{display:inline;margin:0 6px 0 0;font-size:15px}main{padding:22px}section{padding:24px}.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.history-actions{grid-template-columns:1fr 1fr}}
+@media(max-width:360px){main{padding:10px}section{padding:14px}.cards{gap:8px}.card{padding:12px 9px}nav{gap:0;padding-left:3px;padding-right:3px}nav button{font-size:10px}}
 </style>
 </head>
-
 <body>
-
 <header>
-    <h1>DKHOMK</h1>
-    <p>Airtime & Mobile Money Business System</p>
+  <h1>DKHOMK</h1>
+  <p>Airtime &amp; Mobile Money Business System</p>
+  <span class="version">VERSION 3 · OFFLINE READY</span>
+  <div class="status-row"><span id="connectionStatus" class="status" role="status" aria-live="polite">Checking connection</span><button id="installButton" class="install" type="button">Install app</button></div>
 </header>
-
-<nav>
-    <button onclick="showPage('home')">Home</button>
-    <button onclick="showPage('airtime')">Airtime</button>
-    <button onclick="showPage('money')">Mobile Money</button>
-    <button onclick="showPage('expenses')">Expenses</button>
-    <button onclick="showPage('history')">History</button>
+<nav aria-label="Main navigation">
+  <button type="button" data-page="home" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span>Home</button>
+  <button type="button" data-page="airtime"><span class="nav-icon" aria-hidden="true">＋</span>Airtime</button>
+  <button type="button" data-page="money"><span class="nav-icon" aria-hidden="true">⇄</span>Money</button>
+  <button type="button" data-page="expenses"><span class="nav-icon" aria-hidden="true">−</span>Expenses</button>
+  <button type="button" data-page="history"><span class="nav-icon" aria-hidden="true">☷</span>History</button>
 </nav>
-
 <main>
-
-<section id="home" class="active">
-    <h2>Business Dashboard</h2>
-
+  <section id="home" class="active" aria-labelledby="homeTitle">
+    <h2 id="homeTitle">Business dashboard</h2>
     <div class="cards">
-        <div class="card">
-            <h3>Airtime Sales</h3>
-            <p id="sales">0 SSP</p>
-        </div>
-
-        <div class="card">
-            <h3>Airtime Commission</h3>
-            <p id="commission">0 SSP</p>
-        </div>
-
-        <div class="card">
-            <h3>Mobile Money Fees</h3>
-            <p id="fees">0 SSP</p>
-        </div>
-
-        <div class="card">
-            <h3>Expenses</h3>
-            <p id="expenseTotal">0 SSP</p>
-        </div>
-
-        <div class="card">
-            <h3>Net Earnings</h3>
-            <p id="net">0 SSP</p>
-        </div>
-
-        <div class="card">
-            <h3>Transactions</h3>
-            <p id="count">0</p>
-        </div>
+      <div class="card"><h3>Airtime sales</h3><p id="sales">0 SSP</p></div>
+      <div class="card"><h3>Airtime commission</h3><p id="commission">0 SSP</p></div>
+      <div class="card"><h3>Mobile money fees</h3><p id="fees">0 SSP</p></div>
+      <div class="card"><h3>Expenses</h3><p id="expenseTotal">0 SSP</p></div>
+      <div class="card"><h3>Net earnings</h3><p id="net">0 SSP</p></div>
+      <div class="card"><h3>Transactions</h3><p id="count">0</p></div>
     </div>
-
-    <p class="small">Your business summary and earnings.</p>
-    <button class="secondary" onclick="updateDashboard()">Refresh Dashboard</button>
-</section>
-
-<section id="airtime">
-    <h2>Airtime Sale</h2>
-
+    <p class="offline-note">Your records are saved on this device and remain available offline. They are not uploaded or synced to another device.</p>
+  </section>
+  <section id="airtime" aria-labelledby="airtimeTitle" hidden>
+    <h2 id="airtimeTitle">Airtime sale</h2>
     <form id="airtimeForm">
-        <label>Network</label>
-        <select id="network" required>
-            <option value="MTN">MTN</option>
-            <option value="Zain">Zain</option>
-            <option value="Digitel">Digitel</option>
-        </select>
-
-        <label>Customer Name</label>
-        <input id="customer" placeholder="Customer name">
-
-        <label>Phone Number</label>
-        <input id="phone" type="tel" placeholder="Phone number">
-
-        <label>Airtime Amount (SSP)</label>
-        <input id="amount" type="number" min="1" required>
-
-        <label>Commission Earned (SSP)</label>
-        <input id="commissionInput" type="number" min="0" required>
-
-        <button class="submit" type="submit">Save Airtime Sale</button>
+      <label for="network">Network</label><select id="network" required><option>MTN</option><option>Zain</option><option>Digitel</option></select>
+      <label for="customer">Customer name <span class="small">(optional)</span></label><input id="customer" autocomplete="name" placeholder="Customer name">
+      <label for="phone">Phone number <span class="small">(optional)</span></label><input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number">
+      <label for="amount">Airtime amount (SSP)</label><input id="amount" type="number" inputmode="decimal" min="1" step="any" required placeholder="0">
+      <label for="commissionInput">Commission earned (SSP)</label><input id="commissionInput" type="number" inputmode="decimal" min="0" step="any" required placeholder="0">
+      <button class="submit" type="submit">Save airtime sale</button>
     </form>
-</section>
-
-<section id="money">
-    <h2>Mobile Money</h2>
-
+  </section>
+  <section id="money" aria-labelledby="moneyTitle" hidden>
+    <h2 id="moneyTitle">Mobile money</h2>
     <form id="moneyForm">
-        <label>Transaction Type</label>
-        <select id="moneyType">
-            <option>Deposit</option>
-            <option>Withdrawal</option>
-            <option>Transfer</option>
-        </select>
-
-        <label>Customer Name</label>
-        <input id="moneyCustomer" placeholder="Customer name">
-
-        <label>Phone Number</label>
-        <input id="moneyPhone" type="tel" placeholder="Phone number">
-
-        <label>Amount (SSP)</label>
-        <input id="moneyAmount" type="number" min="1" required>
-
-        <label>Service Fee Earned (SSP)</label>
-        <input id="fee" type="number" min="0" required>
-
-        <button class="submit" type="submit">Save Money Transaction</button>
+      <label for="moneyType">Transaction type</label><select id="moneyType"><option>Deposit</option><option>Withdrawal</option><option>Transfer</option></select>
+      <label for="moneyCustomer">Customer name <span class="small">(optional)</span></label><input id="moneyCustomer" autocomplete="name" placeholder="Customer name">
+      <label for="moneyPhone">Phone number <span class="small">(optional)</span></label><input id="moneyPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Phone number">
+      <label for="moneyAmount">Amount (SSP)</label><input id="moneyAmount" type="number" inputmode="decimal" min="1" step="any" required placeholder="0">
+      <label for="fee">Service fee earned (SSP)</label><input id="fee" type="number" inputmode="decimal" min="0" step="any" required placeholder="0">
+      <button class="submit" type="submit">Save money transaction</button>
     </form>
-
-    <p class="small">This system records transactions only. It does not execute actual mobile money transfers.</p>
-</section>
-
-<section id="expenses">
-    <h2>Business Expenses</h2>
-
+    <p class="small">Records transactions only; it does not perform mobile money transfers.</p>
+  </section>
+  <section id="expenses" aria-labelledby="expensesTitle" hidden>
+    <h2 id="expensesTitle">Business expenses</h2>
     <form id="expenseForm">
-        <label>Expense Description</label>
-        <input id="description" placeholder="e.g. Transport, electricity" required>
-
-        <label>Amount (SSP)</label>
-        <input id="expenseAmount" type="number" min="1" required>
-
-        <button class="submit" type="submit">Save Expense</button>
+      <label for="description">Expense description</label><input id="description" placeholder="e.g. Transport, electricity" required>
+      <label for="expenseAmount">Amount (SSP)</label><input id="expenseAmount" type="number" inputmode="decimal" min="1" step="any" required placeholder="0">
+      <button class="submit" type="submit">Save expense</button>
     </form>
-</section>
-
-<section id="history">
-    <h2>Transaction History</h2>
-
-    <div class="tablewrap">
-        <table>
-            <thead>
-                <tr>
-                    <th>Date</th>
-                    <th>Type</th>
-                    <th>Details</th>
-                    <th>Amount</th>
-                    <th>Income</th>
-                </tr>
-            </thead>
-            <tbody id="records"></tbody>
-        </table>
-    </div>
-
-    <br>
-
-    <button onclick="backupData()">Backup Records</button>
-
-    <button class="secondary" onclick="document.getElementById('restoreFile').click()">
-        Restore Backup
-    </button>
-
-    <input id="restoreFile" type="file" accept=".json,application/json" style="display:none">
-
-    <p class="small">Keep regular backups of your business records.</p>
-</section>
-
+  </section>
+  <section id="history" aria-labelledby="historyTitle" hidden>
+    <h2 id="historyTitle">Transaction history</h2>
+    <p class="section-note">Swipe the table sideways to see all details.</p>
+    <div class="tablewrap" role="region" aria-label="Transactions" tabindex="0"><table><thead><tr><th>Date</th><th>Type</th><th>Details</th><th>Amount</th><th>Income</th></tr></thead><tbody id="records"></tbody></table></div>
+    <div class="history-actions"><button type="button" id="backupButton">Backup records</button><button type="button" class="secondary" id="restoreButton">Restore backup</button></div>
+    <input id="restoreFile" type="file" accept=".json,application/json">
+    <p class="small">Backups are JSON files saved on your device. Keep a copy somewhere safe.</p>
+  </section>
 </main>
-
 <script>
+"use strict";
 const KEY = "dkhomkRecords";
+const pages = Array.from(document.querySelectorAll("main section"));
+const navButtons = Array.from(document.querySelectorAll("nav button[data-page]"));
+let installPrompt = null;
 
 function getRecords() {
-    try {
-        return JSON.parse(localStorage.getItem(KEY)) || [];
-    } catch (e) {
-        return [];
-    }
+  try {
+    const stored = localStorage.getItem(KEY);
+    if (!stored) return [];
+    const parsed = JSON.parse(stored);
+    if (!Array.isArray(parsed)) throw new Error("Saved records are not a list.");
+    return parsed;
+  } catch (error) {
+    console.error("Could not read saved DKHOMK records.", error);
+    return [];
+  }
 }
 
 function saveRecords(data) {
+  try {
     localStorage.setItem(KEY, JSON.stringify(data));
+    return true;
+  } catch (error) {
+    console.error("Could not save DKHOMK records.", error);
+    alert("Could not save this record on your device. Check available storage and try again.");
+    return false;
+  }
 }
 
 function addRecord(record) {
-    const data = getRecords();
-    data.push(record);
-    saveRecords(data);
-    updateDashboard();
-    alert("Record saved successfully!");
+  const data = getRecords();
+  data.push(record);
+  if (!saveRecords(data)) return false;
+  updateDashboard();
+  alert("Record saved on this device.");
+  return true;
 }
 
 function showPage(page) {
-    document.querySelectorAll("main section").forEach(section => {
-        section.classList.remove("active");
-    });
-
-    document.getElementById(page).classList.add("active");
-
-    if (page === "history") {
-        showHistory();
-    }
-
-    updateDashboard();
-    window.scrollTo(0, 0);
+  const selected = document.getElementById(page);
+  if (!selected) return;
+  pages.forEach(section => {
+    const active = section === selected;
+    section.classList.toggle("active", active);
+    section.hidden = !active;
+  });
+  navButtons.forEach(button => {
+    if (button.dataset.page === page) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  if (page === "history") showHistory();
+  updateDashboard();
+  window.scrollTo({top: 0, behavior: "smooth"});
 }
 
-document.getElementById("airtimeForm").addEventListener("submit", function(e) {
-    e.preventDefault();
+navButtons.forEach(button => button.addEventListener("click", () => showPage(button.dataset.page)));
 
-    const amount = Number(document.getElementById("amount").value);
-    const commission = Number(document.getElementById("commissionInput").value);
-
-    if (amount <= 0 || commission < 0) {
-        alert("Enter valid amounts.");
-        return;
-    }
-
-    addRecord({
-        type: "Airtime",
-        network: document.getElementById("network").value,
-        customer: document.getElementById("customer").value,
-        phone: document.getElementById("phone").value,
-        amount: amount,
-        income: commission,
-        date: new Date().toLocaleString()
-    });
-
-    this.reset();
+document.getElementById("airtimeForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const amount = Number(document.getElementById("amount").value);
+  const commission = Number(document.getElementById("commissionInput").value);
+  if (!Number.isFinite(amount) || !Number.isFinite(commission) || amount <= 0 || commission < 0) {
+    alert("Enter valid amounts."); return;
+  }
+  const saved = addRecord({type:"Airtime",network:document.getElementById("network").value,customer:document.getElementById("customer").value.trim(),phone:document.getElementById("phone").value.trim(),amount,income:commission,date:new Date().toLocaleString()});
+  if (saved) this.reset();
 });
 
-document.getElementById("moneyForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const amount = Number(document.getElementById("moneyAmount").value);
-    const fee = Number(document.getElementById("fee").value);
-
-    if (amount <= 0 || fee < 0) {
-        alert("Enter valid amounts.");
-        return;
-    }
-
-    addRecord({
-        type: document.getElementById("moneyType").value,
-        customer: document.getElementById("moneyCustomer").value,
-        phone: document.getElementById("moneyPhone").value,
-        amount: amount,
-        income: fee,
-        date: new Date().toLocaleString()
-    });
-
-    this.reset();
+document.getElementById("moneyForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const amount = Number(document.getElementById("moneyAmount").value);
+  const fee = Number(document.getElementById("fee").value);
+  if (!Number.isFinite(amount) || !Number.isFinite(fee) || amount <= 0 || fee < 0) {
+    alert("Enter valid amounts."); return;
+  }
+  const saved = addRecord({type:document.getElementById("moneyType").value,customer:document.getElementById("moneyCustomer").value.trim(),phone:document.getElementById("moneyPhone").value.trim(),amount,income:fee,date:new Date().toLocaleString()});
+  if (saved) this.reset();
 });
 
-document.getElementById("expenseForm").addEventListener("submit", function(e) {
-    e.preventDefault();
-
-    const amount = Number(document.getElementById("expenseAmount").value);
-
-    if (amount <= 0) {
-        alert("Enter a valid amount.");
-        return;
-    }
-
-    addRecord({
-        type: "Expense",
-        customer: document.getElementById("description").value,
-        amount: amount,
-        income: 0,
-        date: new Date().toLocaleString()
-    });
-
-    this.reset();
+document.getElementById("expenseForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+  const amount = Number(document.getElementById("expenseAmount").value);
+  if (!Number.isFinite(amount) || amount <= 0) { alert("Enter a valid amount."); return; }
+  const saved = addRecord({type:"Expense",customer:document.getElementById("description").value.trim(),amount,income:0,date:new Date().toLocaleString()});
+  if (saved) this.reset();
 });
 
 function updateDashboard() {
-    const data = getRecords();
-
-    let sales = 0;
-    let commission = 0;
-    let fees = 0;
-    let expenses = 0;
-
-    data.forEach(record => {
-        if (record.type === "Airtime") {
-            sales += Number(record.amount);
-            commission += Number(record.income);
-        } else if (["Deposit", "Withdrawal", "Transfer"].includes(record.type)) {
-            fees += Number(record.income);
-        } else if (record.type === "Expense") {
-            expenses += Number(record.amount);
-        }
-    });
-
-    document.getElementById("sales").textContent = sales.toLocaleString() + " SSP";
-    document.getElementById("commission").textContent = commission.toLocaleString() + " SSP";
-    document.getElementById("fees").textContent = fees.toLocaleString() + " SSP";
-    document.getElementById("expenseTotal").textContent = expenses.toLocaleString() + " SSP";
-    document.getElementById("net").textContent = (commission + fees - expenses).toLocaleString() + " SSP";
-    document.getElementById("count").textContent = data.length;
+  const data = getRecords();
+  let sales = 0, commission = 0, fees = 0, expenses = 0;
+  data.forEach(record => {
+    if (record.type === "Airtime") { sales += Number(record.amount) || 0; commission += Number(record.income) || 0; }
+    else if (["Deposit","Withdrawal","Transfer"].includes(record.type)) fees += Number(record.income) || 0;
+    else if (record.type === "Expense") expenses += Number(record.amount) || 0;
+  });
+  document.getElementById("sales").textContent = sales.toLocaleString() + " SSP";
+  document.getElementById("commission").textContent = commission.toLocaleString() + " SSP";
+  document.getElementById("fees").textContent = fees.toLocaleString() + " SSP";
+  document.getElementById("expenseTotal").textContent = expenses.toLocaleString() + " SSP";
+  document.getElementById("net").textContent = (commission + fees - expenses).toLocaleString() + " SSP";
+  document.getElementById("count").textContent = data.length.toLocaleString();
 }
 
 function showHistory() {
-    const data = getRecords();
-    const tbody = document.getElementById("records");
-
-    tbody.innerHTML = "";
-
-    data.slice().reverse().forEach(record => {
-        const row = document.createElement("tr");
-
-        const values = [
-            record.date,
-            record.type,
-            (record.network || record.customer || "") + " " + (record.phone || ""),
-            Number(record.amount).toLocaleString() + " SSP",
-            Number(record.income).toLocaleString() + " SSP"
-        ];
-
-        values.forEach(value => {
-            const cell = document.createElement("td");
-            cell.textContent = value;
-            row.appendChild(cell);
-        });
-
-        tbody.appendChild(row);
+  const data = getRecords();
+  const tbody = document.getElementById("records");
+  tbody.replaceChildren();
+  if (data.length === 0) {
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 5; cell.className = "empty"; cell.textContent = "No records yet. Saved transactions will appear here.";
+    row.appendChild(cell); tbody.appendChild(row); return;
+  }
+  data.slice().reverse().forEach(record => {
+    const row = document.createElement("tr");
+    const details = [record.network,record.customer,record.phone].filter(Boolean).join(" · ");
+    [record.date || "",record.type || "",details,(Number(record.amount) || 0).toLocaleString() + " SSP",(Number(record.income) || 0).toLocaleString() + " SSP"].forEach(value => {
+      const cell = document.createElement("td"); cell.textContent = value; row.appendChild(cell);
     });
+    tbody.appendChild(row);
+  });
 }
 
 function backupData() {
-    const data = getRecords();
-
-    const blob = new Blob(
-        [JSON.stringify(data, null, 2)],
-        { type: "application/json" }
-    );
-
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-
-    link.href = url;
-    link.download = "DKHOMK-backup.json";
-    link.click();
-
-    URL.revokeObjectURL(url);
+  const blob = new Blob([JSON.stringify(getRecords(), null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a"); link.href = url; link.download = "DKHOMK-backup.json";
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
-document.getElementById("restoreFile").addEventListener("change", function(e) {
-    const file = e.target.files[0];
-
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = function() {
-        try {
-            const data = JSON.parse(reader.result);
-
-            if (!Array.isArray(data)) {
-                throw new Error("Invalid backup");
-            }
-
-            if (confirm("Replace current records with this backup?")) {
-                saveRecords(data);
-                updateDashboard();
-                showHistory();
-                alert("Backup restored successfully.");
-            }
-        } catch (error) {
-            alert("This backup file is not valid.");
-        }
-    };
-
-    reader.readAsText(file);
-    this.value = "";
+document.getElementById("backupButton").addEventListener("click", backupData);
+document.getElementById("restoreButton").addEventListener("click", () => document.getElementById("restoreFile").click());
+document.getElementById("restoreFile").addEventListener("change", function(event) {
+  const file = event.target.files && event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onerror = () => alert("Could not read this backup file.");
+  reader.onload = () => {
+    try {
+      const data = JSON.parse(reader.result);
+      if (!Array.isArray(data) || data.some(record => !record || typeof record !== "object" || !Number.isFinite(Number(record.amount)))) throw new Error("Invalid backup format");
+      if (confirm("Replace current records with this backup?")) {
+        if (saveRecords(data)) { updateDashboard(); showHistory(); alert("Backup restored successfully."); }
+      }
+    } catch (error) { alert("This backup file is not valid."); }
+  };
+  reader.readAsText(file);
+  this.value = "";
 });
 
+function updateConnectionStatus() {
+  const status = document.getElementById("connectionStatus");
+  const online = navigator.onLine;
+  status.textContent = online ? "Online · records saved on device" : "Offline · app ready";
+  status.classList.toggle("offline", !online);
+}
+window.addEventListener("online", updateConnectionStatus);
+window.addEventListener("offline", updateConnectionStatus);
+updateConnectionStatus();
 updateDashboard();
 
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault(); installPrompt = event;
+  document.getElementById("installButton").style.display = "inline-block";
+});
+document.getElementById("installButton").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice;
+  installPrompt = null;
+  document.getElementById("installButton").style.display = "none";
+});
+
 if ("serviceWorker" in navigator) {
-    window.addEventListener("load", function() {
-        navigator.serviceWorker.register("./sw.js")
-        .catch(function(error) {
-            console.log("Offline setup:", error);
-        });
-    });
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(error => console.error("Offline app setup failed.", error));
+  });
 }
 </script>
-
 </body>
 </html>

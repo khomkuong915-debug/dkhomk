@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#08752b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%2308752b'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' text-anchor='middle' fill='white'%3ED%3C/text%3E%3C/svg%3E">
 <link rel="manifest" href="./manifest.json">
 <title>DKHOMK Business System</title>
 
@@ -143,21 +144,29 @@ const KEY = "dkhomkRecords";
 
 function getRecords(){
     try {
-        return JSON.parse(localStorage.getItem(KEY)) || [];
+        const parsed = JSON.parse(localStorage.getItem(KEY)) || [];
+        return Array.isArray(parsed) ? parsed : [];
     } catch(e) {
         return [];
     }
 }
 
 function saveRecords(data){
-    localStorage.setItem(KEY, JSON.stringify(data));
+    try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+        return true;
+    } catch(e) {
+        alert("Could not save records. Check device storage and try again.");
+        return false;
+    }
 }
 
 function addRecord(record){
     const data = getRecords();
     data.push(record);
-    saveRecords(data);
+    if(!saveRecords(data)) return;
     updateDashboard();
+    showHistory();
     alert("Record saved successfully!");
 }
 
@@ -266,8 +275,10 @@ function backupData(){
     const a=document.createElement("a");
     a.href=url;
     a.download="DKHOMK-backup.json";
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
 }
 
 document.getElementById("restoreFile").addEventListener("change",function(e){
@@ -278,8 +289,17 @@ document.getElementById("restoreFile").addEventListener("change",function(e){
         try{
             const data=JSON.parse(reader.result);
             if(!Array.isArray(data)) throw new Error("Invalid backup");
+            const validTypes=["Airtime","Deposit","Withdrawal","Transfer","Expense"];
+            const valid=data.every(function(record){
+                return record &&
+                    validTypes.includes(record.type) &&
+                    Number.isFinite(Number(record.amount)) &&
+                    Number(record.amount) >= 0 &&
+                    Number.isFinite(Number(record.income));
+            });
+            if(!valid) throw new Error("Invalid record data");
             if(confirm("Replace current records with this backup?")){
-                saveRecords(data);
+                if(!saveRecords(data)) return;
                 updateDashboard();
                 showHistory();
                 alert("Backup restored successfully.");

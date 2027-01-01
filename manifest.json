@@ -1,1 +1,11 @@
-
+{
+  "name": "DKHOMK Business Management System",
+  "short_name": "DKHOMK",
+  "description": "Airtime and Mobile Money Business Management System",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#08752b",
+  "background_color": "#e8f5e9"
+}
